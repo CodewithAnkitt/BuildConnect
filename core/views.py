@@ -919,32 +919,161 @@ def rentals(request):
         .order_by("-created_at")
     )
 
-    total_rentals = customer_rentals.count()
+    today = timezone.localdate()
 
-    pending_rentals = customer_rentals.filter(
-        status=VehicleRental.Status.PENDING
-    ).count()
+    rental_cards = []
 
-    confirmed_rentals = customer_rentals.filter(
-        status=VehicleRental.Status.CONFIRMED
-    ).count()
+    for rental in customer_rentals:
 
-    completed_rentals = customer_rentals.filter(
-        status=VehicleRental.Status.COMPLETED
-    ).count()
+        rental_days = (
+            rental.end_date - rental.start_date
+        ).days + 1
+
+        # Determine display status
+        if rental.status == VehicleRental.Status.CANCELLED:
+
+            display_status = "Cancelled"
+            status_class = "cancelled"
+
+        elif rental.status == VehicleRental.Status.COMPLETED:
+
+            display_status = "Completed"
+            status_class = "completed"
+
+        elif (
+            rental.status == VehicleRental.Status.CONFIRMED
+            and rental.start_date <= today <= rental.end_date
+        ):
+
+            display_status = "Active"
+            status_class = "active"
+
+        elif (
+            rental.status in [
+                VehicleRental.Status.PENDING,
+                VehicleRental.Status.CONFIRMED,
+            ]
+            and rental.start_date > today
+        ):
+
+            display_status = "Upcoming"
+            status_class = "upcoming"
+
+        elif (
+            rental.status == VehicleRental.Status.CONFIRMED
+            and rental.end_date < today
+        ):
+
+            display_status = "Completed"
+            status_class = "completed"
+
+        else:
+
+            display_status = rental.get_status_display()
+            status_class = rental.status.lower()
+
+        rental_cards.append({
+            "rental": rental,
+            "rental_days": rental_days,
+            "display_status": display_status,
+            "status_class": status_class,
+        })
+
+    active_rentals = sum(
+        1
+        for item in rental_cards
+        if item["display_status"] == "Active"
+    )
+
+    upcoming_rentals = sum(
+        1
+        for item in rental_cards
+        if item["display_status"] == "Upcoming"
+    )
+
+    completed_rentals = sum(
+        1
+        for item in rental_cards
+        if item["display_status"] == "Completed"
+    )
+
+    total_rentals = len(rental_cards)
 
     return render(
         request,
         "customer/rentals.html",
         {
             "user": request.user,
-            "rentals": customer_rentals,
-            "total_rentals": total_rentals,
-            "pending_rentals": pending_rentals,
-            "confirmed_rentals": confirmed_rentals,
+            "rental_cards": rental_cards,
+            "active_rentals": active_rentals,
+            "upcoming_rentals": upcoming_rentals,
             "completed_rentals": completed_rentals,
+            "total_rentals": total_rentals,
         }
     )
+
+@login_required
+def cancel_rental(request, rental_id):
+
+    if request.user.role != User.Role.CUSTOMER:
+        return JsonResponse({
+            "success": False,
+            "message": "You are not allowed to cancel rentals."
+        }, status=403)
+
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid request method."
+        }, status=405)
+
+    try:
+
+        rental = (
+            VehicleRental.objects
+            .select_for_update()
+            .get(
+                id=rental_id,
+                customer=request.user
+            )
+        )
+
+        if rental.status != VehicleRental.Status.PENDING:
+            return JsonResponse({
+                "success": False,
+                "message": (
+                    "Only pending rental requests "
+                    "can be cancelled."
+                )
+            })
+
+        rental.status = VehicleRental.Status.CANCELLED
+
+        rental.save(
+            update_fields=["status"]
+        )
+
+        return JsonResponse({
+            "success": True,
+            "message": "Rental cancelled successfully."
+        })
+
+    except VehicleRental.DoesNotExist:
+
+        return JsonResponse({
+            "success": False,
+            "message": "Rental not found."
+        }, status=404)
+
+    except Exception:
+
+        return JsonResponse({
+            "success": False,
+            "message": (
+                "Something went wrong while cancelling "
+                "the rental."
+            )
+        }, status=500)
 
 @login_required
 def profile(request):

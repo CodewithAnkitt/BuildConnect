@@ -1,389 +1,524 @@
-/* =========================================================
-   BUILDCONNECT - MY RENTALS
-   ========================================================= */
+document.addEventListener("DOMContentLoaded", function () {
 
-document.addEventListener("DOMContentLoaded", () => {
+    const rentalCards =
+        Array.from(
+            document.querySelectorAll(".rental-card")
+        );
 
-    const rentalCards = Array.from(
-        document.querySelectorAll(".rental-card")
-    );
+    const statusTabs =
+        document.querySelectorAll(".status-tab");
 
-    const filterButtons = document.querySelectorAll(".filter-tab");
+    const listSearch =
+        document.getElementById("listSearch");
 
-    const rentalSearch = document.querySelector(
-        ".rental-search input"
-    );
+    const sortRentals =
+        document.getElementById("sortRentals");
 
-    const sortSelect = document.querySelector(
-        ".sort-select"
-    );
+    const rentalList =
+        document.getElementById("rentalList");
 
-    const menuBtn = document.querySelector(
-        ".menu-btn"
-    );
-
-    const sidebar = document.querySelector(
-        ".sidebar"
-    );
+    const noFilterResults =
+        document.getElementById("noFilterResults");
 
 
-    /* =====================================================
-       MOBILE SIDEBAR
-       ===================================================== */
+    let currentStatus = "all";
+    let currentSearch = "";
 
-    if (menuBtn && sidebar) {
 
-        menuBtn.addEventListener("click", () => {
-            sidebar.classList.toggle("open");
-        });
+    /* ================= SEARCH ================= */
+
+    if (listSearch) {
+
+        listSearch.addEventListener(
+            "input",
+            function () {
+
+                currentSearch =
+                    listSearch.value
+                        .trim()
+                        .toLowerCase();
+
+                filterRentals();
+
+            }
+        );
 
     }
 
 
-    /* =====================================================
-       FILTER RENTALS
-       ===================================================== */
+    /* ================= STATUS TABS ================= */
 
-    filterButtons.forEach(button => {
+    statusTabs.forEach(function (tab) {
 
-        button.addEventListener("click", () => {
+        tab.addEventListener(
+            "click",
+            function () {
 
-            filterButtons.forEach(btn => {
-                btn.classList.remove("active");
-            });
+                statusTabs.forEach(
+                    function (item) {
+                        item.classList.remove("active");
+                    }
+                );
 
-            button.classList.add("active");
+                tab.classList.add("active");
 
-            const text = button.textContent
-                .trim()
-                .toLowerCase();
+                currentStatus =
+                    tab.dataset.status;
 
-            let filter = "all";
+                filterRentals();
 
-            if (text.includes("active")) {
-                filter = "active";
             }
-
-            if (text.includes("upcoming")) {
-                filter = "upcoming";
-            }
-
-            if (text.includes("completed")) {
-                filter = "completed";
-            }
-
-            rentalCards.forEach(card => {
-
-                const status = card
-                    .querySelector(".vehicle-status");
-
-                if (!status) return;
-
-                const cardStatus = status
-                    .classList.contains("active")
-                    ? "active"
-                    : status.classList.contains("upcoming")
-                    ? "upcoming"
-                    : "completed";
-
-                if (
-                    filter === "all" ||
-                    filter === cardStatus
-                ) {
-                    card.style.display = "grid";
-                } else {
-                    card.style.display = "none";
-                }
-
-            });
-
-        });
+        );
 
     });
 
 
-    /* =====================================================
-       SEARCH RENTALS
-       ===================================================== */
+    /* ================= FILTER ================= */
 
-    if (rentalSearch) {
+    function filterRentals() {
 
-        rentalSearch.addEventListener("input", () => {
+        let visibleCount = 0;
 
-            const searchValue =
-                rentalSearch.value
-                    .toLowerCase()
-                    .trim();
+        rentalCards.forEach(
+            function (card) {
 
-            rentalCards.forEach(card => {
+                const status =
+                    card.dataset.status;
 
-                const cardText =
-                    card.textContent.toLowerCase();
+                const searchText =
+                    (
+                        card.dataset.search || ""
+                    ).toLowerCase();
 
-                if (
-                    cardText.includes(searchValue)
-                ) {
-                    card.style.display = "grid";
-                } else {
-                    card.style.display = "none";
+                const statusMatch =
+                    currentStatus === "all" ||
+                    status === currentStatus;
+
+                const searchMatch =
+                    currentSearch === "" ||
+                    searchText.includes(currentSearch);
+
+                const visible =
+                    statusMatch &&
+                    searchMatch;
+
+                card.hidden = !visible;
+
+                if (visible) {
+                    visibleCount++;
                 }
 
-            });
+            }
+        );
 
-        });
+
+        if (noFilterResults) {
+
+            noFilterResults.style.display =
+                visibleCount === 0 &&
+                rentalCards.length > 0
+                    ? "block"
+                    : "none";
+
+        }
 
     }
 
 
-    /* =====================================================
-       SORT RENTALS
-       ===================================================== */
+    /* ================= SORT ================= */
 
-    if (sortSelect) {
+    if (sortRentals) {
 
-        sortSelect.addEventListener("change", () => {
+        sortRentals.addEventListener(
+            "change",
+            function () {
 
-            const list =
-                document.querySelector(".rentals-list");
+                const value =
+                    sortRentals.value;
 
-            if (!list) return;
+                const sorted =
+                    [...rentalCards];
 
-            const cards =
-                Array.from(
-                    list.querySelectorAll(".rental-card")
+                sorted.sort(
+                    function (a, b) {
+
+                        if (value === "price-high") {
+
+                            return (
+                                Number(b.dataset.price) -
+                                Number(a.dataset.price)
+                            );
+
+                        }
+
+                        if (value === "price-low") {
+
+                            return (
+                                Number(a.dataset.price) -
+                                Number(b.dataset.price)
+                            );
+
+                        }
+
+                        if (value === "oldest") {
+
+                            return (
+                                Number(a.dataset.created) -
+                                Number(b.dataset.created)
+                            );
+
+                        }
+
+                        return (
+                            Number(b.dataset.created) -
+                            Number(a.dataset.created)
+                        );
+
+                    }
                 );
 
-            const value =
-                sortSelect.value;
 
-            if (value === "Highest Amount") {
-
-                cards.sort((a, b) => {
-
-                    const amountA =
-                        getAmount(a);
-
-                    const amountB =
-                        getAmount(b);
-
-                    return amountB - amountA;
-
-                });
+                sorted.forEach(
+                    function (card) {
+                        rentalList.appendChild(card);
+                    }
+                );
 
             }
-
-            else if (value === "Lowest Amount") {
-
-                cards.sort((a, b) => {
-
-                    const amountA =
-                        getAmount(a);
-
-                    const amountB =
-                        getAmount(b);
-
-                    return amountA - amountB;
-
-                });
-
-            }
-
-            else if (value === "Oldest First") {
-
-                cards.reverse();
-
-            }
-
-            else {
-
-                // Newest First
-                cards.sort((a, b) => {
-
-                    const amountA =
-                        getAmount(a);
-
-                    const amountB =
-                        getAmount(b);
-
-                    return amountB - amountA;
-
-                });
-
-            }
-
-
-            cards.forEach(card => {
-                list.appendChild(card);
-            });
-
-        });
+        );
 
     }
 
 
-    /* =====================================================
-       GET RENTAL AMOUNT
-       ===================================================== */
+    /* ================= DETAILS MODAL ================= */
 
-    function getAmount(card) {
+    const detailsModal =
+        document.getElementById("detailsModal");
 
-        const price =
-            card.querySelector(
-                ".rental-price > strong"
+    const modalOverlay =
+        document.getElementById("modalOverlay");
+
+    const modalClose =
+        document.getElementById("modalClose");
+
+
+    function closeModal() {
+
+        if (detailsModal) {
+            detailsModal.classList.remove("show");
+        }
+
+        document.body.style.overflow = "";
+
+    }
+
+
+    document
+        .querySelectorAll(".view-details-btn")
+        .forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const card =
+                            button.closest(".rental-card");
+
+                        if (!card) {
+                            return;
+                        }
+
+                        const data =
+                            card.querySelector(
+                                ".rental-detail-data"
+                            );
+
+                        if (!data) {
+                            return;
+                        }
+
+
+                        document.getElementById(
+                            "modalName"
+                        ).textContent =
+                            data.dataset.name.trim();
+
+
+                        document.getElementById(
+                            "modalModel"
+                        ).textContent =
+                            data.dataset.model;
+
+
+                        document.getElementById(
+                            "modalRegistration"
+                        ).textContent =
+                            data.dataset.registration;
+
+
+                        document.getElementById(
+                            "modalLocation"
+                        ).textContent =
+                            data.dataset.location;
+
+
+                        document.getElementById(
+                            "modalCapacity"
+                        ).textContent =
+                            data.dataset.capacity ||
+                            "Not specified";
+
+
+                        document.getElementById(
+                            "modalFuel"
+                        ).textContent =
+                            data.dataset.fuel;
+
+
+                        document.getElementById(
+                            "modalStart"
+                        ).textContent =
+                            data.dataset.start;
+
+
+                        document.getElementById(
+                            "modalEnd"
+                        ).textContent =
+                            data.dataset.end;
+
+
+                        document.getElementById(
+                            "modalDays"
+                        ).textContent =
+                            data.dataset.days;
+
+
+                        document.getElementById(
+                            "modalTotal"
+                        ).textContent =
+                            data.dataset.total;
+
+
+                        document.getElementById(
+                            "modalStatus"
+                        ).textContent =
+                            data.dataset.status;
+
+
+                        detailsModal.classList.add(
+                            "show"
+                        );
+
+                        document.body.style.overflow =
+                            "hidden";
+
+                    }
+                );
+
+            }
+        );
+
+
+    if (modalClose) {
+        modalClose.addEventListener(
+            "click",
+            closeModal
+        );
+    }
+
+
+    if (modalOverlay) {
+        modalOverlay.addEventListener(
+            "click",
+            closeModal
+        );
+    }
+
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                detailsModal &&
+                detailsModal.classList.contains("show")
+            ) {
+
+                closeModal();
+
+            }
+
+        }
+    );
+
+
+    /* ================= CANCEL RENTAL ================= */
+
+    function getCookie(name) {
+
+        let cookieValue = null;
+
+        if (document.cookie) {
+
+            const cookies =
+                document.cookie.split(";");
+
+            cookies.forEach(
+                function (cookie) {
+
+                    cookie =
+                        cookie.trim();
+
+                    if (
+                        cookie.startsWith(
+                            name + "="
+                        )
+                    ) {
+
+                        cookieValue =
+                            decodeURIComponent(
+                                cookie.substring(
+                                    name.length + 1
+                                )
+                            );
+
+                    }
+
+                }
             );
 
-        if (!price) return 0;
+        }
 
-        const number =
-            price.textContent
-                .replace(/[^\d]/g, "");
-
-        return parseInt(number) || 0;
+        return cookieValue;
 
     }
 
 
-    /* =====================================================
-       VIEW DETAILS
-       ===================================================== */
-
     document
-        .querySelectorAll(".view-btn")
-        .forEach(button => {
+        .querySelectorAll(".cancel-rental-btn")
+        .forEach(
+            function (button) {
 
-            button.addEventListener("click", () => {
+                button.addEventListener(
+                    "click",
+                    async function () {
 
-                const card =
-                    button.closest(".rental-card");
+                        const rentalId =
+                            button.dataset.rentalId;
 
-                if (!card) return;
+                        if (!rentalId) {
+                            return;
+                        }
 
-                const vehicle =
-                    card.querySelector(
-                        ".vehicle-details h3"
-                    );
 
-                const vehicleName =
-                    vehicle
-                        ? vehicle.textContent.trim()
-                        : "Vehicle";
+                        const confirmed =
+                            window.confirm(
+                                "Are you sure you want to cancel this rental?"
+                            );
 
-                alert(
-                    `Rental details for ${vehicleName} will be available here.`
+
+                        if (!confirmed) {
+                            return;
+                        }
+
+
+                        const originalText =
+                            button.innerHTML;
+
+                        button.disabled = true;
+
+                        button.innerHTML =
+                            `
+                            <i class="bi bi-hourglass-split"></i>
+                            Cancelling...
+                            `;
+
+
+                        try {
+
+                            const response =
+                                await fetch(
+                                    `/customer/rental/${rentalId}/cancel/`,
+                                    {
+                                        method: "POST",
+                                        headers: {
+                                            "X-CSRFToken":
+                                                getCookie("csrftoken"),
+                                            "X-Requested-With":
+                                                "XMLHttpRequest"
+                                        }
+                                    }
+                                );
+
+
+                            const data =
+                                await response.json();
+
+
+                            if (data.success) {
+
+                                alert(
+                                    "Rental cancelled successfully."
+                                );
+
+                                window.location.reload();
+
+                            } else {
+
+                                alert(
+                                    data.message ||
+                                    "Unable to cancel rental."
+                                );
+
+                                button.disabled =
+                                    false;
+
+                                button.innerHTML =
+                                    originalText;
+
+                            }
+
+                        } catch (error) {
+
+                            console.error(
+                                "Cancel Rental Error:",
+                                error
+                            );
+
+                            alert(
+                                "Something went wrong while cancelling the rental."
+                            );
+
+                            button.disabled =
+                                false;
+
+                            button.innerHTML =
+                                originalText;
+
+                        }
+
+                    }
                 );
 
-            });
-
-        });
-
-
-    /* =====================================================
-       EXTEND RENTAL
-       ===================================================== */
-
-    document
-        .querySelectorAll(".secondary-btn")
-        .forEach(button => {
-
-            button.addEventListener("click", () => {
-
-                const card =
-                    button.closest(".rental-card");
-
-                if (!card) return;
-
-                const vehicle =
-                    card.querySelector(
-                        ".vehicle-details h3"
-                    );
-
-                const vehicleName =
-                    vehicle
-                        ? vehicle.textContent.trim()
-                        : "this vehicle";
-
-                const buttonText =
-                    button.textContent
-                        .toLowerCase();
-
-                if (
-                    buttonText.includes("extend")
-                ) {
-
-                    const confirmExtend =
-                        confirm(
-                            `Would you like to extend the rental for ${vehicleName}?`
-                        );
-
-                    if (confirmExtend) {
-
-                        alert(
-                            "Rental extension request has been initiated."
-                        );
-
-                    }
-
-                }
-
-                else if (
-                    buttonText.includes("cancel")
-                ) {
-
-                    const confirmCancel =
-                        confirm(
-                            `Are you sure you want to cancel the rental for ${vehicleName}?`
-                        );
-
-                    if (confirmCancel) {
-
-                        alert(
-                            "Your rental cancellation request has been submitted."
-                        );
-
-                    }
-
-                }
-
-                else if (
-                    buttonText.includes("book again")
-                ) {
-
-                    const confirmBooking =
-                        confirm(
-                            `Would you like to rent ${vehicleName} again?`
-                        );
-
-                    if (confirmBooking) {
-
-                        window.location.href =
-                            "/customer/vehicles/";
-
-                    }
-
-                }
-
-            });
-
-        });
-
-
-    /* =====================================================
-       NOTIFICATION
-       ===================================================== */
-
-    const notificationBtn =
-        document.querySelector(
-            ".notification-btn"
+            }
         );
 
-    if (notificationBtn) {
 
-        notificationBtn.addEventListener(
+    /* ================= MOBILE MENU ================= */
+
+    const menuBtn =
+        document.getElementById("menuBtn");
+
+    if (menuBtn) {
+
+        menuBtn.addEventListener(
             "click",
-            () => {
+            function () {
 
-                alert(
-                    "You have 3 new notifications."
+                document.body.classList.toggle(
+                    "sidebar-open"
                 );
 
             }
@@ -392,30 +527,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================================
-       PROFILE
-       ===================================================== */
+    /* ================= LOGOUT ================= */
 
-    const profile =
-        document.querySelector(
-            ".profile-mini"
-        );
+    const logoutLink =
+        document.getElementById("logoutLink");
 
-    if (profile) {
+    if (logoutLink) {
 
-        profile.style.cursor = "pointer";
-
-        profile.addEventListener(
+        logoutLink.addEventListener(
             "click",
-            () => {
+            function (event) {
 
-                alert(
-                    "Customer profile section will be available here."
-                );
+                const confirmed =
+                    window.confirm(
+                        "Are you sure you want to logout?"
+                    );
+
+                if (!confirmed) {
+                    event.preventDefault();
+                }
 
             }
         );
 
     }
+
+
+    /* ================= INITIAL ================= */
+
+    filterRentals();
 
 });

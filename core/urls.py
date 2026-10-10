@@ -41,39 +41,12 @@ urlpatterns = [
     # CUSTOMER
     # =========================================================
 
-    # CUSTOMER
-
-path(
+    path(
     "customer/dashboard/",
     views.customer_dashboard,
     name="customer_dashboard"
 ),
-
-path(
-    "customer/materials/",
-    views.materials,
-    name="materials"
-),
-
-path(
-    "customer/orders/",
-    views.orders,
-    name="orders"
-),
-
-path(
-    "customer/order/create/",
-    views.create_order,
-    name="create_order"
-),
-
-path(
-    "customer/order/<int:order_id>/cancel/",
-    views.cancel_order,
-    name="cancel_order"
-),
-
-path(
+    path(
     "customer/vehicles/",
     views.vehicles,
     name="vehicles"
@@ -89,6 +62,12 @@ path(
     "customer/rentals/",
     views.rentals,
     name="rentals"
+),
+
+path(
+    "customer/rental/<int:rental_id>/cancel/",
+    views.cancel_rental,
+    name="cancel_rental"
 ),
 
 path(
