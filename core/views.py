@@ -1077,17 +1077,68 @@ def cancel_rental(request, rental_id):
 
 @login_required
 def profile(request):
-
     if request.user.role != User.Role.CUSTOMER:
         return redirect("home")
 
-    return render(
-        request,
-        "customer/profile.html",
-        {
-            "user": request.user
-        }
-    )
+    user = request.user
+
+    if request.method == "POST":
+        action = request.POST.get("action", "")
+
+        if action == "update_profile":
+            first_name = request.POST.get("first_name", "").strip()
+            last_name = request.POST.get("last_name", "").strip()
+            email = request.POST.get("email", "").strip()
+
+            if not first_name or not last_name or not email:
+                messages.error(request, "Please fill in all required fields.")
+
+            elif User.objects.filter(
+                email__iexact=email
+            ).exclude(pk=user.pk).exists():
+                messages.error(request, "This email is already registered.")
+
+            else:
+                user.first_name = first_name
+                user.last_name = last_name
+                user.email = email
+                user.save(update_fields=["first_name", "last_name", "email"])
+
+                messages.success(request, "Profile updated successfully.")
+                return redirect("profile")
+
+        elif action == "change_password":
+            current_password = request.POST.get("current_password", "")
+            new_password = request.POST.get("new_password", "")
+            confirm_password = request.POST.get("confirm_password", "")
+
+            if not user.check_password(current_password):
+                messages.error(request, "Current password is incorrect.")
+            elif len(new_password) < 8:
+                messages.error(request, "Password must be at least 8 characters.")
+            elif new_password != confirm_password:
+                messages.error(request, "New passwords do not match.")
+            elif current_password == new_password:
+                messages.error(request, "Choose a different new password.")
+            else:
+                user.set_password(new_password)
+                user.save(update_fields=["password"])
+
+                from django.contrib.auth import update_session_auth_hash
+                update_session_auth_hash(request, user)
+
+                messages.success(request, "Password changed successfully.")
+                return redirect("profile")
+
+        else:
+            messages.error(request, "Invalid form submission.")
+
+    return render(request, "customer/profile.html", {
+        "user": user,
+        "total_orders": Order.objects.filter(customer=user).count(),
+        "total_rentals": VehicleRental.objects.filter(customer=user).count(),
+        "member_since": user.date_joined,
+    })
 
 
 # ============================================================

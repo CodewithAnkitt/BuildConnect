@@ -343,55 +343,43 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* ========================= GRID / LIST ========================= */
+    
+
+    
+/* ========================= GRID / LIST ========================= */
+
+function changeVehicleView(view) {
+    if (!vehicleGrid) return;
+
+    const isList = view === "list";
+
+    vehicleGrid.classList.toggle("list-layout", isList);
 
     if (gridView) {
-
-        gridView.addEventListener(
-            "click",
-            function () {
-
-                gridView.classList.add("active");
-
-                if (listView) {
-                    listView.classList.remove(
-                        "active"
-                    );
-                }
-
-                vehicleGrid.classList.remove(
-                    "list-layout"
-                );
-
-            }
-        );
-
+        gridView.classList.toggle("active", !isList);
+        gridView.setAttribute("aria-pressed", String(!isList));
     }
-
 
     if (listView) {
-
-        listView.addEventListener(
-            "click",
-            function () {
-
-                listView.classList.add("active");
-
-                if (gridView) {
-                    gridView.classList.remove(
-                        "active"
-                    );
-                }
-
-                vehicleGrid.classList.add(
-                    "list-layout"
-                );
-
-            }
-        );
-
+        listView.classList.toggle("active", isList);
+        listView.setAttribute("aria-pressed", String(isList));
     }
+}
 
+if (gridView) {
+    gridView.addEventListener("click", function () {
+        changeVehicleView("grid");
+    });
+}
+
+if (listView) {
+    listView.addEventListener("click", function () {
+        changeVehicleView("list");
+    });
+}
+
+// Default layout
+changeVehicleView("grid");
 
     /* ========================= FAVOURITES ========================= */
 

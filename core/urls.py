@@ -65,6 +65,16 @@ path(
 ),
 
 path(
+    "customer/materials/",
+    views.materials,
+    name="materials"
+),
+path(
+    "customer/orders/",
+    views.orders,
+    name="orders"
+),
+path(
     "customer/rental/<int:rental_id>/cancel/",
     views.cancel_rental,
     name="cancel_rental"

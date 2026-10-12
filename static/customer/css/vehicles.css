@@ -1,26 +1,32 @@
 :root {
 
     --teal: #0b3432;
+
     --teal-dark: #082827;
+
     --teal-light: #164b48;
 
     --gold: #b88324;
+
     --gold-dark: #97691b;
+
     --gold-light: #f3dfb8;
 
     --ivory: #f7f4ec;
+
     --white: #ffffff;
 
     --text: #172833;
+
     --muted: #71808a;
 
     --border: #e1dfd9;
 
     --green: #11965b;
+
     --green-bg: #def5e8;
 
 }
-
 
 * {
 
@@ -32,8 +38,8 @@
 
 }
 
-
 html,
+
 body {
 
     width: 100%;
@@ -44,39 +50,41 @@ body {
 
 }
 
-
 body {
 
     min-height: 100vh;
 
     font-family:
+
         "DM Sans",
+
         sans-serif;
 
     background:
+
         var(--ivory);
 
     color:
+
         var(--text);
 
 }
 
-
 button,
+
 input,
+
 select {
 
     font-family: inherit;
 
 }
 
-
 button {
 
     cursor: pointer;
 
 }
-
 
 a {
 
@@ -86,10 +94,11 @@ a {
 
 }
 
-
 /* =====================================================
+
    SIDEBAR
-===================================================== */
+
+\===================================================== */
 
 .sidebar {
 
@@ -108,13 +117,19 @@ a {
     overflow: hidden;
 
     padding:
+
         20px 12px 0;
 
     background:
+
         linear-gradient(
+
             180deg,
+
             #0d3836,
+
             #082a29
+
         );
 
     color: white;
@@ -123,19 +138,19 @@ a {
 
 }
 
-
 /* BRAND */
 
 .sidebar-brand {
 
     padding:
+
         0 12px 18px;
 
     border-bottom:
+
         1px solid rgba(255,255,255,0.14);
 
 }
-
 
 .brand-link {
 
@@ -147,7 +162,6 @@ a {
 
 }
 
-
 .brand-link img {
 
     width: 40px;
@@ -158,7 +172,6 @@ a {
 
 }
 
-
 .brand-text {
 
     display: flex;
@@ -166,7 +179,6 @@ a {
     flex-direction: column;
 
 }
-
 
 .brand-text strong {
 
@@ -176,7 +188,6 @@ a {
 
 }
 
-
 .brand-text span {
 
     margin-top: 5px;
@@ -184,10 +195,10 @@ a {
     font-size: 8px;
 
     color:
+
         rgba(255,255,255,0.7);
 
 }
-
 
 /* USER */
 
@@ -200,10 +211,10 @@ a {
     gap: 11px;
 
     padding:
+
         20px 12px;
 
 }
-
 
 .user-avatar {
 
@@ -220,16 +231,20 @@ a {
     border-radius: 50%;
 
     background:
+
         linear-gradient(
+
             135deg,
+
             #c59643,
+
             #946a2d
+
         );
 
     font-weight: 600;
 
 }
-
 
 .user-info {
 
@@ -239,13 +254,11 @@ a {
 
 }
 
-
 .user-info strong {
 
     font-size: 13px;
 
 }
-
 
 .user-info span {
 
@@ -254,10 +267,10 @@ a {
     font-size: 10px;
 
     color:
+
         rgba(255,255,255,0.65);
 
 }
-
 
 /* NAV */
 
@@ -271,12 +284,12 @@ a {
 
 }
 
-
 .sidebar-link {
 
     min-height: 49px;
 
     padding:
+
         0 17px;
 
     display: flex;
@@ -288,15 +301,16 @@ a {
     border-radius: 50px;
 
     color:
+
         rgba(255,255,255,0.94);
 
     font-size: 14px;
 
     transition:
+
         0.2s ease;
 
 }
-
 
 .sidebar-link i {
 
@@ -306,31 +320,35 @@ a {
 
 }
 
-
 .sidebar-link:hover {
 
     background:
+
         rgba(255,255,255,0.07);
 
 }
 
-
 .sidebar-link.active {
 
     background:
+
         linear-gradient(
+
             135deg,
+
             #f1ce91,
+
             #e4b55f
+
         );
 
     color:
+
         #14292b;
 
     font-weight: 600;
 
 }
-
 
 /* PROMO */
 
@@ -347,6 +365,7 @@ a {
     height: 460px;
 
     padding:
+
         0 20px 65px;
 
     display: flex;
@@ -356,13 +375,21 @@ a {
     overflow: hidden;
 
     background:
+
         linear-gradient(
+
             180deg,
+
             rgba(7,40,39,0.10),
+
             rgba(7,40,39,0.35) 35%,
+
             rgba(7,40,39,0.90) 82%,
+
             rgba(7,40,39,1)
+
         ),
+
         url("/static/customer/vehicle_images/sidebar.png");
 
     background-size: cover;
@@ -370,7 +397,6 @@ a {
     background-position: center;
 
 }
-
 
 .sidebar-promo::after {
 
@@ -381,22 +407,21 @@ a {
     inset: 0;
 
     background:
+
         rgba(5,42,40,0.16);
 
     pointer-events: none;
 
 }
 
-
-
-
-
 .sidebar-promo-content h3 {
 
     color: white;
 
     font-family:
+
         "Playfair Display",
+
         serif;
 
     font-size: 24px;
@@ -407,7 +432,6 @@ a {
 
 }
 
-
 .promo-line {
 
     width: 40px;
@@ -417,10 +441,10 @@ a {
     margin-top: 16px;
 
     background:
+
         #d5a548;
 
 }
-
 
 /* BOTTOM */
 
@@ -437,18 +461,20 @@ a {
     height: 67px;
 
     padding:
+
         10px 7px;
 
     border-top:
+
         1px solid rgba(255,255,255,0.15);
 
     background:
+
         #082a29;
 
     z-index: 10;
 
 }
-
 
 .logout-link {
 
@@ -461,23 +487,27 @@ a {
     gap: 16px;
 
     padding:
+
         0 10px;
 
     font-size: 14px;
 
 }
 
-
 /* =====================================================
+
    MAIN
-===================================================== */
+
+\===================================================== */
 
 .main-content {
 
     width:
+
         calc(100% - 223px);
 
     max-width:
+
         calc(100% - 223px);
 
     min-height: 100vh;
@@ -488,10 +518,11 @@ a {
 
 }
 
-
 /* =====================================================
+
    HEADER
-===================================================== */
+
+\===================================================== */
 
 .top-header {
 
@@ -504,6 +535,7 @@ a {
     align-items: center;
 
     padding:
+
         0 23px;
 
     gap: 19px;
@@ -511,10 +543,10 @@ a {
     background: white;
 
     border-bottom:
+
         1px solid #e5e4df;
 
 }
-
 
 .menu-button {
 
@@ -527,12 +559,12 @@ a {
     background: transparent;
 
     color:
+
         var(--text);
 
     font-size: 25px;
 
 }
-
 
 .header-divider {
 
@@ -541,10 +573,10 @@ a {
     height: 34px;
 
     background:
+
         #e1e0dc;
 
 }
-
 
 .header-search {
 
@@ -559,22 +591,22 @@ a {
     gap: 10px;
 
     padding:
+
         0 14px;
 
     border-radius: 9px;
 
     background:
+
         #f1f2f3;
 
 }
-
 
 .header-search i {
 
     font-size: 17px;
 
 }
-
 
 .header-search input {
 
@@ -590,7 +622,6 @@ a {
 
 }
 
-
 .header-right {
 
     margin-left: auto;
@@ -602,7 +633,6 @@ a {
     gap: 18px;
 
 }
-
 
 .notification-button {
 
@@ -619,7 +649,6 @@ a {
     font-size: 21px;
 
 }
-
 
 .notification-dot {
 
@@ -649,7 +678,6 @@ a {
 
 }
 
-
 .profile-button {
 
     display: flex;
@@ -663,7 +691,6 @@ a {
     background: transparent;
 
 }
-
 
 .profile-avatar {
 
@@ -680,6 +707,7 @@ a {
     border-radius: 50%;
 
     background:
+
         #89642e;
 
     color: white;
@@ -689,7 +717,6 @@ a {
     font-weight: 600;
 
 }
-
 
 .profile-details {
 
@@ -701,13 +728,11 @@ a {
 
 }
 
-
 .profile-details strong {
 
     font-size: 13px;
 
 }
-
 
 .profile-details span {
 
@@ -716,10 +741,10 @@ a {
     font-size: 10px;
 
     color:
+
         var(--muted);
 
 }
-
 
 .profile-button > i {
 
@@ -727,20 +752,21 @@ a {
 
 }
 
-
 /* =====================================================
+
    PAGE
-===================================================== */
+
+\===================================================== */
 
 .vehicles-page {
 
     width: 100%;
 
     padding:
+
         13px 22px 25px;
 
 }
-
 
 /* BREADCRUMB */
 
@@ -755,12 +781,12 @@ a {
     gap: 10px;
 
     color:
+
         #71808a;
 
     font-size: 11px;
 
 }
-
 
 .breadcrumb i {
 
@@ -768,18 +794,19 @@ a {
 
 }
 
-
 .breadcrumb strong {
 
     color:
+
         var(--text);
 
 }
 
-
 /* =====================================================
+
    HERO
-===================================================== */
+
+\===================================================== */
 
 .vehicles-hero {
 
@@ -793,7 +820,6 @@ a {
 
 }
 
-
 .hero-left {
 
     width: 48%;
@@ -801,15 +827,17 @@ a {
     flex-shrink: 0;
 
     padding:
+
         12px 20px 0 0;
 
 }
 
-
 .hero-left h1 {
 
     font-family:
+
         "Playfair Display",
+
         serif;
 
     font-size: 39px;
@@ -820,14 +848,13 @@ a {
 
 }
 
-
 .hero-left h1 span {
 
     color:
+
         var(--gold);
 
 }
-
 
 .hero-left > p {
 
@@ -836,10 +863,10 @@ a {
     font-size: 15px;
 
     color:
+
         #253944;
 
 }
-
 
 .hero-features {
 
@@ -852,7 +879,6 @@ a {
     gap: 17px;
 
 }
-
 
 .hero-feature {
 
@@ -868,16 +894,15 @@ a {
 
 }
 
-
 .hero-feature i {
 
     color:
+
         var(--gold-dark);
 
     font-size: 23px;
 
 }
-
 
 .feature-divider {
 
@@ -886,10 +911,10 @@ a {
     height: 30px;
 
     background:
+
         #d9d7d1;
 
 }
-
 
 /* HERO BANNER */
 
@@ -906,6 +931,7 @@ a {
     overflow: hidden;
 
     background:
+
         url("/static/customer/vehicle_images/nav-hero.png");
 
     background-size: cover;
@@ -913,11 +939,6 @@ a {
     background-position: center;
 
 }
-
-
-
-
-
 
 .hero-benefits {
 
@@ -939,7 +960,6 @@ a {
 
 }
 
-
 .hero-benefits div {
 
     display: flex;
@@ -952,27 +972,27 @@ a {
 
 }
 
-
 .hero-benefits i {
 
     color:
+
         #e3bb70;
 
     font-size: 19px;
 
 }
 
-
 /* =====================================================
+
    CATEGORIES
-===================================================== */
+
+\===================================================== */
 
 .category-section {
 
     margin-top: 18px;
 
 }
-
 
 .category-scroll {
 
@@ -981,12 +1001,12 @@ a {
     display: grid;
 
     grid-template-columns:
+
         repeat(10, 1fr);
 
     gap: 9px;
 
 }
-
 
 .category-card {
 
@@ -995,6 +1015,7 @@ a {
     height: 84px;
 
     border:
+
         1px solid #e3e1dc;
 
     border-radius: 7px;
@@ -1002,6 +1023,7 @@ a {
     background: white;
 
     color:
+
         var(--text);
 
     display: flex;
@@ -1013,38 +1035,44 @@ a {
     justify-content: center;
 
     transition:
+
         0.2s ease;
 
 }
 
-
 .category-card:hover {
 
     transform:
+
         translateY(-2px);
 
     border-color:
+
         #d1aa67;
 
 }
 
-
 .category-card.active {
 
     background:
+
         linear-gradient(
+
             145deg,
+
             #b9852c,
+
             #a9721d
+
         );
 
     color: white;
 
     border-color:
+
         var(--gold);
 
 }
-
 
 .category-icon {
 
@@ -1060,7 +1088,6 @@ a {
 
 }
 
-
 .category-card span {
 
     margin-top: 3px;
@@ -1071,17 +1098,17 @@ a {
 
 }
 
-
 .category-card small {
 
     font-size: 10px;
 
 }
 
-
 /* =====================================================
+
    TOOLBAR
-===================================================== */
+
+\===================================================== */
 
 .listing-toolbar {
 
@@ -1095,24 +1122,23 @@ a {
 
 }
 
-
 .vehicle-count {
 
     color:
+
         #53636e;
 
     font-size: 11px;
 
 }
 
-
 .vehicle-count strong {
 
     color:
+
         var(--text);
 
 }
-
 
 .toolbar-right {
 
@@ -1126,7 +1152,6 @@ a {
 
 }
 
-
 .view-toggle {
 
     width: 34px;
@@ -1134,6 +1159,7 @@ a {
     height: 34px;
 
     border:
+
         1px solid #deddda;
 
     border-radius: 6px;
@@ -1141,34 +1167,37 @@ a {
     background: white;
 
     color:
+
         #51616c;
 
 }
 
-
 .view-toggle.active {
 
     background:
+
         var(--teal);
 
     color: white;
 
     border-color:
+
         var(--teal);
 
 }
 
-
-#sortVehicles {
+\#sortVehicles {
 
     width: 140px;
 
     height: 34px;
 
     padding:
+
         0 11px;
 
     border:
+
         1px solid #deddda;
 
     border-radius: 6px;
@@ -1181,10 +1210,11 @@ a {
 
 }
 
-
 /* =====================================================
+
    VEHICLE GRID
-===================================================== */
+
+\===================================================== */
 
 .vehicle-grid {
 
@@ -1193,16 +1223,18 @@ a {
     display: grid;
 
     grid-template-columns:
+
         repeat(6, minmax(0, 1fr));
 
     gap: 10px;
 
 }
 
-
 /* =====================================================
+
    VEHICLE CARD
-===================================================== */
+
+\===================================================== */
 
 .vehicle-card {
 
@@ -1211,6 +1243,7 @@ a {
     overflow: hidden;
 
     border:
+
         1px solid #e3e2de;
 
     border-radius: 8px;
@@ -1218,24 +1251,26 @@ a {
     background: white;
 
     box-shadow:
+
         0 2px 10px rgba(20,40,40,0.035);
 
     transition:
+
         0.2s ease;
 
 }
 
-
 .vehicle-card:hover {
 
     transform:
+
         translateY(-3px);
 
     box-shadow:
+
         0 8px 22px rgba(20,40,40,0.10);
 
 }
-
 
 /* IMAGE */
 
@@ -1248,10 +1283,10 @@ a {
     overflow: hidden;
 
     background:
+
         #e8e4d9;
 
 }
-
 
 .vehicle-image img {
 
@@ -1264,19 +1299,20 @@ a {
     object-fit: cover;
 
     transition:
+
         transform 0.35s ease;
 
 }
 
-
 .vehicle-card:hover
+
 .vehicle-image img {
 
     transform:
+
         scale(1.05);
 
 }
-
 
 .availability {
 
@@ -1287,14 +1323,17 @@ a {
     bottom: 6px;
 
     padding:
+
         4px 9px;
 
     border-radius: 10px;
 
     background:
+
         #d9f5e5;
 
     color:
+
         #07844d;
 
     font-size: 9px;
@@ -1302,7 +1341,6 @@ a {
     font-weight: 700;
 
 }
-
 
 .favorite {
 
@@ -1323,38 +1361,40 @@ a {
     justify-content: center;
 
     border:
+
         1px solid #d9e0e2;
 
     border-radius: 6px;
 
     background:
+
         rgba(255,255,255,0.94);
 
     color:
+
         #37515d;
 
     font-size: 15px;
 
 }
 
-
 .favorite.active {
 
     color:
+
         #b88324;
 
 }
-
 
 /* CONTENT */
 
 .vehicle-content {
 
     padding:
+
         8px 9px 9px;
 
 }
-
 
 .vehicle-content h3 {
 
@@ -1370,18 +1410,17 @@ a {
 
 }
 
-
 .vehicle-brand {
 
     margin-top: 3px;
 
     color:
+
         #667780;
 
     font-size: 10px;
 
 }
-
 
 .spec-row {
 
@@ -1394,12 +1433,12 @@ a {
     gap: 5px;
 
     color:
+
         #52646f;
 
     font-size: 9px;
 
 }
-
 
 .spec-row span {
 
@@ -1407,16 +1446,15 @@ a {
 
 }
 
-
 .spec-row i {
 
     margin-right: 4px;
 
     color:
+
         #627682;
 
 }
-
 
 .location {
 
@@ -1429,12 +1467,12 @@ a {
     text-overflow: ellipsis;
 
     color:
+
         #5d6d77;
 
     font-size: 9px;
 
 }
-
 
 .location i {
 
@@ -1442,13 +1480,11 @@ a {
 
 }
 
-
 .vehicle-bottom {
 
     margin-top: 8px;
 
 }
-
 
 .vehicle-bottom strong {
 
@@ -1456,10 +1492,10 @@ a {
 
 }
 
-
 .vehicle-bottom small {
 
     color:
+
         #66737c;
 
     font-size: 9px;
@@ -1467,7 +1503,6 @@ a {
     font-weight: 500;
 
 }
-
 
 .details-button {
 
@@ -1490,10 +1525,15 @@ a {
     border-radius: 5px;
 
     background:
+
         linear-gradient(
+
             135deg,
+
             #b57e22,
+
             #a86f19
+
         );
 
     color: white;
@@ -1504,30 +1544,31 @@ a {
 
 }
 
-
 .details-button:hover {
 
     background:
+
         var(--teal);
 
 }
 
-
 /* =====================================================
+
    NO RESULTS
-===================================================== */
+
+\===================================================== */
 
 .no-results {
 
     display: none;
 
     padding:
+
         60px 20px;
 
     text-align: center;
 
 }
-
 
 .no-results.show {
 
@@ -1535,16 +1576,15 @@ a {
 
 }
 
-
 .no-results i {
 
     font-size: 40px;
 
     color:
+
         var(--gold);
 
 }
-
 
 .no-results h3 {
 
@@ -1554,22 +1594,23 @@ a {
 
 }
 
-
 .no-results p {
 
     margin-top: 5px;
 
     color:
+
         var(--muted);
 
     font-size: 12px;
 
 }
 
-
 /* =====================================================
+
    TOAST
-===================================================== */
+
+\===================================================== */
 
 .toast {
 
@@ -1588,74 +1629,80 @@ a {
     gap: 10px;
 
     padding:
+
         12px 16px;
 
     border-radius: 8px;
 
     background:
+
         var(--teal);
 
     color: white;
 
     box-shadow:
+
         0 8px 30px rgba(0,0,0,0.20);
 
     opacity: 0;
 
     transform:
+
         translateY(20px);
 
     pointer-events: none;
 
     transition:
+
         0.25s ease;
 
     font-size: 12px;
 
 }
 
-
 .toast.show {
 
     opacity: 1;
 
     transform:
+
         translateY(0);
 
 }
 
-
 .toast i {
 
     color:
+
         #8ee1b6;
 
 }
 
-
 /* =====================================================
+
    RESPONSIVE
-===================================================== */
+
+\===================================================== */
 
 @media (max-width: 1300px) {
 
     .vehicle-grid {
 
         grid-template-columns:
+
             repeat(4, minmax(0, 1fr));
 
     }
 
-
     .category-scroll {
 
         grid-template-columns:
+
             repeat(5, 1fr);
 
     }
 
 }
-
 
 @media (max-width: 1000px) {
 
@@ -1665,19 +1712,19 @@ a {
 
     }
 
-
     .main-content {
 
         width:
+
             calc(100% - 220px);
 
         max-width:
+
             calc(100% - 220px);
 
         margin-left: 220px;
 
     }
-
 
     .hero-left {
 
@@ -1685,44 +1732,43 @@ a {
 
     }
 
-
     .hero-benefits {
 
         display: none;
 
     }
 
-
     .vehicle-grid {
 
         grid-template-columns:
+
             repeat(3, minmax(0, 1fr));
 
     }
 
 }
 
-
 @media (max-width: 800px) {
 
     .sidebar {
 
         transform:
+
             translateX(-100%);
 
         transition:
+
             transform 0.3s ease;
 
     }
 
-
     body.sidebar-open .sidebar {
 
         transform:
+
             translateX(0);
 
     }
-
 
     .main-content {
 
@@ -1734,14 +1780,13 @@ a {
 
     }
 
-
     .vehicles-page {
 
         padding:
+
             12px 15px;
 
     }
-
 
     .header-search {
 
@@ -1749,7 +1794,6 @@ a {
 
     }
 
-
     .vehicles-hero {
 
         height: auto;
@@ -1757,7 +1801,6 @@ a {
         display: block;
 
     }
-
 
     .hero-left {
 
@@ -1767,7 +1810,6 @@ a {
 
     }
 
-
     .hero-banner {
 
         margin-top: 15px;
@@ -1776,16 +1818,15 @@ a {
 
     }
 
-
     .category-scroll {
 
         grid-template-columns:
+
             repeat(5, 1fr);
 
         overflow-x: auto;
 
     }
-
 
     .category-card {
 
@@ -1793,16 +1834,15 @@ a {
 
     }
 
-
     .vehicle-grid {
 
         grid-template-columns:
+
             repeat(2, minmax(0, 1fr));
 
     }
 
 }
-
 
 @media (max-width: 550px) {
 
@@ -1812,13 +1852,11 @@ a {
 
     }
 
-
     .profile-details {
 
         display: none;
 
     }
-
 
     .category-scroll {
 
@@ -1829,22 +1867,20 @@ a {
         padding-bottom: 5px;
 
     }
-
 
     .vehicle-grid {
 
         grid-template-columns:
+
             1fr;
 
     }
 
-
     .hero-left h1 {
 
         font-size: 32px;
 
     }
-
 
     .hero-features {
 
@@ -1855,640 +1891,1131 @@ a {
 }
 
 /* =====================================================
+
    FINAL BUILDCONNECT RENT VEHICLES UI OVERRIDES
+
    Matches the supplied reference design.
-===================================================== */
+
+\===================================================== */
 
 /* Keep the complete sidebar visible; the promo sits below navigation. */
+
 .sidebar {
+
     width: 223px;
+
     padding: 20px 12px 0;
+
     display: flex;
+
     flex-direction: column;
+
     background: linear-gradient(180deg, #0d3836 0%, #082a29 100%);
+
 }
 
 .sidebar-brand {
+
     flex: 0 0 auto;
+
 }
 
 .sidebar-user {
+
     flex: 0 0 auto;
+
     padding: 18px 12px 14px;
+
 }
 
 .sidebar-nav {
+
     flex: 0 0 auto;
+
     gap: 4px;
+
 }
 
 .sidebar-link {
+
     min-height: 46px;
+
     padding: 0 14px;
+
     gap: 15px;
+
 }
 
 .sidebar-link i {
+
     width: 22px;
+
     flex: 0 0 22px;
+
 }
 
 /* This was the reason Profile and Settings disappeared behind the image. */
+
 .sidebar-promo {
+
     position: relative;
+
     left: auto;
+
     right: auto;
+
     bottom: auto;
+
     width: calc(100% + 24px);
+
     height: 245px;
+
     margin-left: -12px;
+
     margin-top: auto;
+
     padding: 0 20px 24px;
+
     flex: 0 0 245px;
+
     align-items: flex-end;
+
     background:
+
         linear-gradient(
+
             180deg,
+
             rgba(7,40,39,0.02) 0%,
+
             rgba(7,40,39,0.28) 30%,
+
             rgba(7,40,39,0.88) 82%,
+
             rgba(7,40,39,1) 100%
+
         ),
+
         url("/static/customer/vehicle_images/sidebar.png");
+
     background-size: cover;
+
     background-position: center;
+
 }
 
 .sidebar-promo-content {
+
     position: relative;
+
     z-index: 2;
+
     width: 100%;
+
 }
 
 .sidebar-promo-content h3 {
+
     margin: 0;
+
     color: #fff;
+
     font-family: "Playfair Display", serif;
+
     font-size: 23px;
+
     line-height: 1.16;
+
     font-weight: 400;
+
     font-style: italic;
+
 }
 
 .promo-line {
+
     width: 42px;
+
     height: 3px;
+
     margin-top: 14px;
+
     background: #d5a548;
+
 }
 
 .sidebar-bottom {
+
     position: relative;
+
     left: auto;
+
     right: auto;
+
     bottom: auto;
+
     width: 100%;
+
     height: 67px;
+
     flex: 0 0 67px;
+
     padding: 10px 7px;
+
     margin: 0;
+
     background: #082a29;
+
 }
 
 /* Main area */
+
 .main-content {
+
     width: calc(100% - 223px);
+
     max-width: calc(100% - 223px);
+
     margin-left: 223px;
+
 }
 
 .top-header {
+
     height: 62px;
+
     padding: 0 23px;
+
 }
 
 .header-search {
+
     width: 390px;
+
 }
 
 /* Reference has the title area on the left and the banner starting much earlier. */
+
 .vehicles-hero {
+
     height: 175px;
+
 }
 
 .hero-left {
+
     width: 33.5%;
+
     padding-right: 20px;
+
 }
 
 .hero-left h1 {
+
     font-size: 39px;
+
 }
 
 .hero-left > p {
+
     font-size: 14px;
+
     white-space: nowrap;
+
 }
 
 .hero-features {
+
     gap: 13px;
+
     margin-top: 22px;
+
 }
 
 .hero-feature {
+
     gap: 7px;
+
     font-size: 10.5px;
+
 }
 
 .hero-feature i {
+
     font-size: 22px;
+
 }
 
 .feature-divider {
+
     height: 30px;
+
 }
 
 .hero-banner {
+
     height: 175px;
+
     border-radius: 0;
+
     background-position: center;
+
 }
 
 .hero-quote {
+
     top: 36px;
+
     left: 9%;
+
     font-size: 22px;
+
     color: #fff;
+
     text-shadow: 0 1px 2px rgba(0,0,0,.25);
+
 }
 
 .hero-quote div {
+
     margin-top: 16px;
+
 }
 
 .hero-benefits {
+
     right: 27px;
+
     top: 30px;
+
     gap: 18px;
+
 }
 
 .hero-benefits div {
+
     font-size: 12px;
+
 }
 
 /* Category strip */
+
 .category-section {
+
     margin-top: 18px;
+
 }
 
 .category-scroll {
+
     grid-template-columns: repeat(10, minmax(0, 1fr));
+
     gap: 9px;
+
 }
 
 .category-card {
+
     height: 84px;
+
 }
 
 /* Listing controls */
+
 .listing-toolbar {
+
     height: 48px;
+
     margin-top: 13px;
+
 }
 
 .vehicle-count {
+
     font-size: 11px;
+
 }
 
 /* Six cards per row, like the reference. */
+
 .vehicle-grid {
+
     grid-template-columns: repeat(6, minmax(0, 1fr));
+
     gap: 10px;
+
 }
 
 .vehicle-card {
+
     min-width: 0;
+
     border-radius: 8px;
+
 }
 
 .vehicle-image {
+
     height: 120px;
+
 }
 
 .vehicle-content {
+
     min-height: 165px;
+
     display: flex;
+
     flex-direction: column;
+
 }
 
 .vehicle-bottom {
+
     margin-top: auto;
+
 }
 
 .details-button {
+
     flex: 0 0 auto;
+
 }
 
 /* Prevent broken-image icons from destroying the card proportions. */
+
 .vehicle-image img {
+
     background: #e8e4d9;
+
 }
 
 /* =====================================================
+
    DESKTOP BREAKPOINTS
-===================================================== */
+
+\===================================================== */
 
 @media (min-width: 1401px) {
+
     .vehicle-image {
+
         height: 120px;
+
     }
+
 }
 
 @media (max-width: 1400px) and (min-width: 1001px) {
+
     .vehicle-grid {
+
         grid-template-columns: repeat(5, minmax(0, 1fr));
+
     }
 
     .category-scroll {
+
         grid-template-columns: repeat(10, minmax(85px, 1fr));
+
         overflow-x: auto;
+
     }
 
     .hero-left {
+
         width: 37%;
+
     }
+
 }
 
 @media (max-width: 1000px) {
+
     .sidebar {
+
         width: 220px;
+
     }
 
     .main-content {
+
         width: calc(100% - 220px);
+
         max-width: calc(100% - 220px);
+
         margin-left: 220px;
+
     }
 
     .hero-left {
+
         width: 44%;
+
     }
 
     .hero-left > p {
+
         white-space: normal;
+
     }
 
     .hero-benefits {
+
         display: none;
+
     }
 
     .vehicle-grid {
+
         grid-template-columns: repeat(3, minmax(0, 1fr));
+
     }
+
 }
 
 @media (max-width: 800px) {
+
     .sidebar {
+
         width: 223px;
+
         transform: translateX(-100%);
+
         transition: transform .3s ease;
+
         display: flex;
+
     }
 
     body.sidebar-open .sidebar {
+
         transform: translateX(0);
+
     }
 
     .main-content {
+
         width: 100%;
+
         max-width: 100%;
+
         margin-left: 0;
+
     }
 
     .sidebar-promo {
+
         height: 245px;
+
         flex-basis: 245px;
+
     }
 
     .vehicles-page {
+
         padding: 12px 15px 25px;
+
     }
 
     .vehicles-hero {
+
         height: auto;
+
         display: block;
+
         overflow: visible;
+
     }
 
     .hero-left {
+
         width: 100%;
+
         padding-right: 0;
+
     }
 
     .hero-left > p {
+
         white-space: normal;
+
     }
 
     .hero-banner {
+
         margin-top: 15px;
+
         height: 145px;
+
     }
 
     .category-scroll {
+
         grid-template-columns: repeat(5, minmax(120px, 1fr));
+
         overflow-x: auto;
+
     }
 
     .vehicle-grid {
+
         grid-template-columns: repeat(2, minmax(0, 1fr));
+
     }
+
 }
 
 @media (max-width: 550px) {
+
     .header-search,
+
     .profile-details {
+
         display: none;
+
     }
 
     .category-scroll {
+
         display: flex;
+
         overflow-x: auto;
+
         padding-bottom: 5px;
+
     }
 
     .category-card {
+
         min-width: 120px;
+
     }
 
     .vehicle-grid {
+
         grid-template-columns: 1fr;
+
     }
 
     .hero-left h1 {
+
         font-size: 32px;
+
     }
 
     .hero-features {
+
         overflow-x: auto;
+
     }
+
 }
 
-
 /* Final visual corrections for the supplied reference layout */
+
 .hero-banner {
+
     clip-path: polygon(5.5% 0, 100% 0, 100% 100%, 5.5% 100%, 0 50%);
+
 }
 
 .hero-banner-overlay {
+
     background: linear-gradient(90deg,
+
         rgba(247,244,236,0.96) 0%,
+
         rgba(247,244,236,0.55) 10%,
+
         rgba(247,244,236,0.10) 27%,
+
         rgba(5,36,36,0.12) 100%);
+
 }
 
 .sidebar-promo-content h3 {
+
     text-shadow: 0 2px 8px rgba(0,0,0,.28);
+
 }
 
 /* Functional list view */
+
 .vehicle-grid.list-view {
+
     grid-template-columns: 1fr;
+
 }
 
 .vehicle-grid.list-view .vehicle-card {
+
     display: grid;
+
     grid-template-columns: 220px 1fr;
+
 }
 
 .vehicle-grid.list-view .vehicle-image {
+
     height: 100%;
+
     min-height: 150px;
+
 }
 
 .vehicle-grid.list-view .vehicle-content {
+
     min-height: 150px;
+
 }
 
 @media (max-width: 800px) {
+
     .hero-banner {
+
         clip-path: none;
+
     }
+
 }
+
 /* ============================================================
+
    RENTAL MODAL
-============================================================ */
+
+\============================================================ */
 
 .rental-modal {
+
     position: fixed;
+
     inset: 0;
+
     z-index: 9999;
+
     display: none;
+
     align-items: center;
+
     justify-content: center;
+
     padding: 20px;
+
 }
 
 .rental-modal.show {
+
     display: flex;
+
 }
 
 .rental-modal-overlay {
+
     position: absolute;
+
     inset: 0;
+
     background: rgba(5, 20, 24, 0.65);
+
     backdrop-filter: blur(4px);
+
 }
 
 .rental-modal-box {
+
     position: relative;
+
     z-index: 2;
+
     width: min(520px, 100%);
+
     background: #fff;
+
     border-radius: 16px;
+
     padding: 28px;
+
     box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+
     animation: rentalModalIn 0.22s ease;
+
 }
 
 @keyframes rentalModalIn {
+
     from {
+
         opacity: 0;
+
         transform: translateY(15px) scale(.98);
+
     }
 
     to {
+
         opacity: 1;
+
         transform: translateY(0) scale(1);
+
     }
+
 }
 
 .rental-close {
+
     position: absolute;
+
     top: 15px;
+
     right: 15px;
+
     width: 34px;
+
     height: 34px;
+
     border: 1px solid #e1dfd8;
+
     border-radius: 50%;
+
     background: #fff;
+
     color: #263a45;
+
     cursor: pointer;
+
     display: grid;
+
     place-items: center;
+
 }
 
 .rental-modal-header {
+
     padding-right: 40px;
+
 }
 
 .modal-label {
+
     display: inline-block;
+
     margin-bottom: 7px;
+
     color: #b77a13;
+
     font-size: 10px;
+
     font-weight: 800;
+
     letter-spacing: 1.5px;
+
 }
 
 .rental-modal-header h2 {
+
     margin: 0;
+
     color: #122936;
+
     font-family: "Playfair Display", serif;
+
     font-size: 28px;
+
 }
 
 .rental-modal-header p {
+
     margin: 7px 0 0;
+
     color: #6d7b80;
+
     font-size: 13px;
+
     line-height: 1.5;
+
 }
 
 .rental-price-box {
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
     margin: 22px 0;
+
     padding: 15px 17px;
+
     border-radius: 10px;
+
     background: #f7f1e5;
+
 }
 
 .rental-price-box span {
+
     color: #64747a;
+
     font-size: 12px;
+
 }
 
 .rental-price-box strong {
+
     color: #b77a13;
+
     font-size: 20px;
+
 }
 
 .rental-price-box small {
+
     color: #64747a;
+
     font-size: 11px;
+
     font-weight: 500;
+
 }
 
 .rental-date-grid {
+
     display: grid;
+
     grid-template-columns: 1fr 1fr;
+
     gap: 14px;
+
 }
 
 .rental-field label {
+
     display: block;
+
     margin-bottom: 7px;
+
     color: #263a45;
+
     font-size: 12px;
+
     font-weight: 700;
+
 }
 
 .rental-field input {
+
     width: 100%;
+
     height: 44px;
+
     box-sizing: border-box;
+
     padding: 0 12px;
+
     border: 1px solid #dcded9;
+
     border-radius: 8px;
+
     outline: none;
+
     color: #263a45;
+
     background: #fff;
+
     font-family: inherit;
+
     font-size: 13px;
+
 }
 
 .rental-field input:focus {
+
     border-color: #b77a13;
+
     box-shadow: 0 0 0 3px rgba(183, 122, 19, .10);
+
 }
 
 .rental-summary {
+
     display: grid;
+
     grid-template-columns: 1fr 1fr;
+
     gap: 12px;
+
     margin: 18px 0;
+
 }
 
 .rental-summary > div {
+
     padding: 13px;
+
     border: 1px solid #e5e2da;
+
     border-radius: 9px;
+
     background: #faf9f6;
+
 }
 
 .rental-summary span {
+
     display: block;
+
     margin-bottom: 4px;
+
     color: #748086;
+
     font-size: 11px;
+
 }
 
 .rental-summary strong {
+
     color: #122936;
+
     font-size: 17px;
+
 }
 
 .confirm-rental-button {
+
     width: 100%;
+
     height: 46px;
+
     border: 0;
+
     border-radius: 8px;
+
     background: #b77a13;
+
     color: #fff;
+
     cursor: pointer;
+
     font-family: inherit;
+
     font-size: 13px;
+
     font-weight: 700;
+
     transition: .2s ease;
+
 }
 
 .confirm-rental-button:hover {
+
     background: #99640d;
+
 }
 
 .confirm-rental-button:disabled {
+
     opacity: .65;
+
     cursor: not-allowed;
+
 }
 
 body.modal-open {
+
     overflow: hidden;
+
 }
 
 @media (max-width: 600px) {
 
     .rental-modal {
+
         padding: 12px;
+
     }
 
     .rental-modal-box {
+
         padding: 22px;
+
     }
 
     .rental-date-grid {
+
         grid-template-columns: 1fr;
+
     }
 
+}
+
+/* =====================================================
+   FUNCTIONAL GRID / LIST VIEW TOGGLE
+   ===================================================== */
+.vehicle-grid.list-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vehicle-grid.list-layout .vehicle-card {
+    display: grid;
+    grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+    min-height: 170px;
+}
+
+.vehicle-grid.list-layout .vehicle-image {
+    height: 100%;
+    min-height: 170px;
+}
+
+.vehicle-grid.list-layout .vehicle-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14px 18px;
+    min-width: 0;
+}
+
+.vehicle-grid.list-layout .vehicle-content h3 {
+    margin-bottom: 4px;
+}
+
+.vehicle-grid.list-layout .spec-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.vehicle-grid.list-layout .vehicle-bottom {
+    margin-top: 10px;
+}
+
+.vehicle-grid.list-layout .details-button {
+    align-self: flex-start;
+    min-width: 180px;
+    margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+    .vehicle-grid.list-layout .vehicle-card {
+        grid-template-columns: 120px minmax(0, 1fr);
+        min-height: 150px;
+    }
+
+    .vehicle-grid.list-layout .vehicle-image {
+        min-height: 150px;
+    }
+
+    .vehicle-grid.list-layout .vehicle-content {
+        padding: 10px;
+    }
+
+    .vehicle-grid.list-layout .details-button {
+        min-width: 0;
+        width: 100%;
+    }
 }
