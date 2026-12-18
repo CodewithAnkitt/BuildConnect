@@ -75,6 +75,16 @@ path(
     name="orders"
 ),
 path(
+    "customer/orders/create/",
+    views.create_order,
+    name="create_order"
+),
+path(
+    "customer/order/<int:order_id>/cancel/",
+    views.cancel_order,
+    name="cancel_order"
+),
+path(
     "customer/rental/<int:rental_id>/cancel/",
     views.cancel_rental,
     name="cancel_rental"
